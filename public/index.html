@@ -1,10 +1,10 @@
 <!doctype html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Islamic History Studio</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#0c1422;color:#edf0f6;font:14px system-ui}header{display:flex;align-items:center;justify-content:space-between;padding:18px 25px;border-bottom:1px solid #28394b;background:#122033}header h1{margin:0;color:#f1d2a0;font-size:22px}header small{color:#9aafbf}main{display:grid;grid-template-columns:minmax(300px,360px) 1fr;gap:18px;padding:20px;max-width:1500px;margin:auto}.panel{background:#152239;border:1px solid #30405a;border-radius:12px;padding:19px;min-width:0}h2{color:#dfba7c;font-size:16px;margin:0 0 16px}label{font-size:12px;color:#b3c5d6;display:block;margin-bottom:13px}input:not([type=file]):not([type=range]),select,textarea{width:100%;background:#0c1627;color:white;border:1px solid #40516b;border-radius:7px;display:block;margin-top:5px;padding:10px;font:inherit}textarea{resize:vertical;line-height:1.55}button{background:#2b405b;color:#f9fcff;border:1px solid #4d617c;border-radius:8px;padding:10px 13px;cursor:pointer}button.primary{background:#d9b783;color:#172235;font-weight:bold}.pair{display:flex;gap:10px}.pair>*{flex:1;min-width:0}.hint{font-size:12px;color:#a6b6c7;line-height:1.6}.status{background:#0d1829;padding:12px;border-radius:8px;line-height:1.6;color:#9dd4bd}.screen{background:#090f1c;min-height:290px;display:flex;justify-content:center;align-items:center;border-radius:8px;overflow:hidden}canvas{max-width:100%;max-height:490px;object-fit:contain}.player{display:flex;align-items:center;gap:8px;margin:14px 0}.player input{flex:1;min-width:20px}.player span{font-size:11px}.timeline{display:flex;gap:7px;overflow-x:auto;padding-bottom:12px}.scene{flex:0 0 106px;text-align:left;min-height:65px;font-size:12px}.scene.selected{border-color:#e7c58f;background:#455369}h3{font-size:14px;margin-top:20px}.export{background:#0d1829;padding:16px;border-radius:10px;margin-top:20px}progress{width:100%}#download{color:#9ef0b9;display:block;margin-top:10px}#download[hidden]{display:none}footer{text-align:center;padding:15px;color:#9daebd;font-size:12px}@media(max-width:950px){main{grid-template-columns:1fr}}
-</style></head><body><header><div><h1>◆ Islamic History Studio</h1><small>Faceless history documentary engine · Local · Free</small></div><small>Canvas 2D + FFmpeg</small></header>
+</style></head><body><header><div><h1>◆ Islamic History Studio</h1><small>Faceless history documentary engine · Local · Free</small></div><small>Canvas 2D + Browser Encoder</small></header>
 <main><section class="panel"><h2>1 · Story input</h2><label>Title<input id="title" value="Battle of Yarmouk"></label><div class="pair"><label>Format<select id="format"><option value="long">Long documentary 16:9</option><option value="short">Shorts 9:16</option></select></label><label>Theme<select id="theme"><option>War</option><option>Warrior</option><option>Mystery</option><option>Legend</option></select></label></div><label>Narration<textarea id="script" rows="11">सातवीं सदी में यरमूक के पास सेनाएं एक निर्णायक युद्ध के लिए इकट्ठा हुईं। रेगिस्तान में घोड़ों पर सवार सैनिक आगे बढ़ने लगे। किले की दीवारें और प्राचीन शहर दूर से नजर आते थे। नक्शे पर दोनों सेनाओं की दिशाएं दिखाई गईं। रहस्यमयी घाटी में बादल छा गए। इस युद्ध ने आने वाले कई वर्षों के इतिहास को बदल दिया।</textarea></label><div class="pair"><button id="generate" class="primary">Generate scenes</button><button id="save">Save project</button></div><div class="pair"><button id="import">Import JSON</button><input id="jsonfile" type="file" accept=".json" hidden></div><label>Voice-over audio (MP3/WAV)<input id="audio" type="file" accept="audio/*"></label><p class="hint">Timing uses speech-length estimates; audio duration controls total runtime. Edit scenes before export.</p><p id="status" class="status">Ready.</p></section>
 <section class="panel"><h2>2 · Preview & storyboard</h2><div class="screen"><canvas id="preview" width="1280" height="720"></canvas></div><div class="player"><button id="play">▶</button><button id="pause">Ⅱ</button><input id="seek" type="range" min="0" max="100" step=".1"><span id="time">00:00 / 00:00</span></div><h3>Scenes <span id="count"></span></h3><div class="timeline" id="timeline"></div><h3>Scene editor</h3><div class="pair"><label>Location<select id="location"></select></label><label>Action<select id="action"></select></label></div><div class="pair"><label>Duration (seconds)<input id="duration" type="number" min=".5" max="45" step=".1"></label><label>Seed<input id="seed" type="number" min="1" step="1"></label></div><label>Scene heading<input id="subject"></label><button id="apply">Apply edits</button>
-<div class="export"><h2>3 · Export MP4</h2><p>1080p · 30 FPS · H.264 CRF17 · optional AAC 192kbps</p><button id="export" class="primary">Record & Export MP4</button><p class="hint">Runs in real time; keep this tab visible. FFmpeg must be installed.</p><progress id="progress" value="0" max="100"></progress><p id="exportStatus">No export running.</p><a id="download" hidden>Download MP4</a></div></section></main>
+<div class="export"><h2>3 · Export Video</h2><p>1080p · target 30 FPS · 18 Mbps · MP4 where supported, WebM fallback</p><button id="export" class="primary">Record & Export Video</button><p class="hint">Runs in real time; keep this tab visible. No server or installation required.</p><progress id="progress" value="0" max="100"></progress><p id="exportStatus">No export running.</p><a id="download" hidden>Download MP4</a></div></section></main>
 <footer>Illustrations and map routes are schematic. Verify historical facts before publishing.</footer>
 <script type="module">
 const $=id=>document.getElementById(id),canvas=$('preview'),audio=new Audio();
@@ -64,7 +64,7 @@ rect(g,35,583,1210,105,'rgba(8,15,25,.7)');
 g.fillStyle='#f5e5c8';g.textAlign='center';g.font='bold 31px system-ui';g.fillText((s.subject||s.narration).slice(0,65),640,628,1150);
 g.fillStyle='#b3c5d3';g.font='17px system-ui';g.fillText(s.location.toUpperCase()+'  ·  '+s.action.toUpperCase()+'  ·  SCENE '+s.id,640,661);
 g.restore()}
-function renderTo(target,s,p,format){const g=target.getContext('2d'),short=format==='short';target.width=short?720:1280;target.height=short?1280:720;const off=document.createElement('canvas');off.width=1280;off.height=720;paint(off.getContext('2d'),1280,720,s,p,short);g.fillStyle='#101a2c';g.fillRect(0,0,target.width,target.height);if(short)g.drawImage(off,437,0,405,720,0,0,720,1280);else g.drawImage(off,0,0)}
+function renderTo(target,s,p,format){const g=target.getContext('2d'),short=format==='short';target.width=short?1080:1920;target.height=short?1920:1080;const off=document.createElement('canvas');off.width=1280;off.height=720;paint(off.getContext('2d'),1280,720,s,p,short);g.fillStyle='#101a2c';g.fillRect(0,0,target.width,target.height);if(short)g.drawImage(off,437,0,405,720,0,0,720,1280);else g.drawImage(off,0,0,target.width,target.height)}
 function draw(){if(!scenes.length)return;const entry=current(position);renderTo(canvas,entry.s,entry.p,$('format').value);$('seek').value=total?position/total*100:0;$('time').textContent=clock(position)+' / '+clock(total);if(entry.i!==selected){selected=entry.i;list()}}
 function clock(s){return String(Math.floor(s/60)).padStart(2,'0')+':'+String(Math.floor(s%60)).padStart(2,'0')}
 function list(){
@@ -83,34 +83,34 @@ $('play').onclick=()=>{if(!scenes.length)return;if(position>=total)position=0;st
 $('pause').onclick=()=>{playing=false;audio.pause()};
 $('seek').oninput=()=>{position=Number($('seek').value)/100*total;started=performance.now()-position*1000;if(audio.src&&Number.isFinite(audio.duration))audio.currentTime=Math.min(position,audio.duration);draw()};
 function loop(){if(playing){position=Math.min(total,(performance.now()-started)/1000);if(position===total){playing=false;audio.pause()}draw()}requestAnimationFrame(loop)}requestAnimationFrame(loop);
-async function upload(url,file){const result=await fetch(url,{method:'POST',body:file});const data=await result.json();if(!result.ok)throw Error(data.error);return data.id}
+
 $('export').onclick=async()=>{
-if(recording||!scenes.length)return;if(!canvas.captureStream||!window.MediaRecorder){$('exportStatus').textContent='Chrome or Edge is required';return}
-let recorder,stream;recording=true;$('export').disabled=true;$('download').hidden=true;$('progress').value=0;
+if(recording||!scenes.length)return;
+recording=true;$('export').disabled=true;$('download').hidden=true;
+let stream,recorder,ctx,source;
 try{
-const status=await(await fetch('/api/status')).json();if(!status.ffmpeg)throw Error('FFmpeg is missing from PATH');
 playing=false;audio.pause();position=0;
-const format=$('format').value,short=format==='short';
-canvas.width=short?1080:1920;canvas.height=short?1920:1080;
-const g=canvas.getContext('2d'),off=document.createElement('canvas');stream=canvas.captureStream(30);
-const codec=['video/webm;codecs=vp9','video/webm;codecs=vp8','video/webm'].find(x=>MediaRecorder.isTypeSupported(x));if(!codec)throw Error('No browser WebM codec');
-recorder=new MediaRecorder(stream,{mimeType:codec,videoBitsPerSecond:18000000});
+const format=$('format').value,short=format==='short',duration=total;
+const snapshot=scenes.map(s=>({...s}));
+const target=document.createElement('canvas');target.width=short?1080:1920;target.height=short?1920:1080;
+const g=target.getContext('2d'),off=document.createElement('canvas');
+function frameAt(t){const s=snapshot.find(x=>t<x.end)||snapshot.at(-1);renderTo(off,s,Math.min(1,(t-s.start)/s.duration),format);g.drawImage(off,0,0,target.width,target.height)}
+frameAt(0);stream=target.captureStream(30);
+const file=$('audio').files[0];
+if(file){ctx=new AudioContext();await ctx.resume();const buffer=await ctx.decodeAudioData(await file.arrayBuffer());source=ctx.createBufferSource();source.buffer=buffer;const dest=ctx.createMediaStreamDestination();source.connect(dest);dest.stream.getAudioTracks().forEach(t=>stream.addTrack(t))}
+const mime=['video/mp4;codecs=avc1.420034,mp4a.40.2','video/mp4','video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/webm'].find(x=>MediaRecorder.isTypeSupported(x));
+if(!mime)throw Error('No compatible recording format');
+recorder=new MediaRecorder(stream,{mimeType:mime,videoBitsPerSecond:18000000,audioBitsPerSecond:192000});
 const chunks=[];recorder.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
-const complete=new Promise((resolve,reject)=>{recorder.onstop=()=>resolve(new Blob(chunks,{type:'video/webm'}));recorder.onerror=()=>reject(Error('Recorder failed'))});
-recorder.start(1000);const began=performance.now();
-$('exportStatus').textContent='Recording scene frames — keep tab visible';
-await new Promise(resolve=>{function frame(){const seconds=Math.min(total,(performance.now()-began)/1000),active=current(seconds);renderTo(off,active.s,active.p,format);g.drawImage(off,0,0,canvas.width,canvas.height);$('progress').value=90*seconds/total;if(seconds<total)requestAnimationFrame(frame);else resolve()}frame()});
-await new Promise(r=>setTimeout(r,180));recorder.stop();
-const video=await complete;stream.getTracks().forEach(t=>t.stop());
-$('exportStatus').textContent='Transferring local recording';const videoId=await upload('/api/upload/video',video);
-let audioId=null;if($('audio').files[0])audioId=await upload('/api/upload/audio',$('audio').files[0]);
-$('exportStatus').textContent='Encoding 1080p H.264...';
-const response=await fetch('/api/render',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({videoId,audioId,format})});
-const result=await response.json();if(!response.ok)throw Error(result.error+(result.details||''));
-$('progress').value=100;$('download').href=result.download;$('download').download='history.mp4';$('download').textContent='Download MP4 ('+(result.bytes/1048576).toFixed(1)+' MB)';$('download').hidden=false;
-$('exportStatus').textContent='MP4 ready: '+result.format+' · CRF17';
+const complete=new Promise((resolve,reject)=>{recorder.onstop=()=>resolve(new Blob(chunks,{type:recorder.mimeType}));recorder.onerror=()=>reject(Error('Recording failed'))});
+recorder.start(1000);source?.start();const began=performance.now();
+$('exportStatus').textContent='Rendering locally in browser; keep tab visible.';
+await new Promise(resolve=>{function tick(){const t=Math.min(duration,(performance.now()-began)/1000);frameAt(t);$('progress').value=100*t/duration;if(t<duration)requestAnimationFrame(tick);else resolve()}tick()});
+recorder.stop();const blob=await complete;const mp4=blob.type.includes('mp4');const ext=mp4?'mp4':'webm';const url=URL.createObjectURL(blob);
+if($('download').href.startsWith('blob:'))URL.revokeObjectURL($('download').href);
+$('download').href=url;$('download').download='history.'+ext;$('download').textContent='Download '+ext.toUpperCase()+' ('+(blob.size/1048576).toFixed(1)+' MB)';$('download').hidden=false;$('exportStatus').textContent=mp4?'MP4 ready':'WebM ready. This browser does not support native MP4 recording.';$('progress').value=100;
 }catch(e){$('exportStatus').textContent='Export error: '+e.message}
-finally{if(recorder?.state==='recording')recorder.stop();stream?.getTracks().forEach(t=>t.stop());recording=false;$('export').disabled=false;draw()}
+finally{if(recorder?.state==='recording')recorder.stop();stream?.getTracks().forEach(t=>t.stop());if(ctx)await ctx.close();recording=false;$('export').disabled=false;draw()}
 };
 $('format').onchange=draw;generate();
 </script></body></html>
